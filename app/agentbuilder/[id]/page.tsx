@@ -61,7 +61,7 @@
 //       if (!token) return;
 
 //       try {
-//         const res = await fetch(`http://triasoft.io:8000/api/agents/${agentId}`, {
+//         const res = await fetch(`http://locahost:8000/agents/${agentId}`, {
 //           headers: {
 //             Authorization: `Bearer ${token}`,
 //             "Content-Type": "application/json",
@@ -116,8 +116,8 @@
 //     }
 
 //     const apiUrl = agentId
-//       ? `http://triasoft.io:8000/api/agents/${agentId}`
-//       : "http://triasoft.io:8000/api/agents/";
+//       ? `http://locahost:8000/agents/${agentId}`
+//       : "http://locahost:8000/agents/";
 
 //     const method = agentId ? "PUT" : "POST";
 
@@ -425,7 +425,7 @@ export default function UpdateAgentPage() {
 
     const fetchAgentDetails = async () => {
       try {
-        const res = await fetch(`http://triasoft.io:8000/api/agents/${id}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/agents/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -473,7 +473,7 @@ export default function UpdateAgentPage() {
     }
 
     try {
-      const res = await fetch(`http://triasoft.io:8000/api/agents/${id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/agents/${id}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,

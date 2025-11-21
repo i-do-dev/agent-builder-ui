@@ -46,7 +46,7 @@ export default function AgentBuilderPage() {
         return;
       }
 
-      await axios.delete(`http://triasoft.io:8000/api/topics/${topicId}`, {
+      await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/topics/${topicId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: "application/json",
@@ -76,7 +76,7 @@ export default function AgentBuilderPage() {
           return;
         }
 
-        const res = await fetch("http://triasoft.io:8000/api/topics/", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/topics/`, {
           headers: {
             Authorization: `Bearer ${token}`,
             Accept: "application/json",

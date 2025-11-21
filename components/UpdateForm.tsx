@@ -18,7 +18,7 @@ export default function UpdateForm({ agentId }: UpdateFormProps) {
     if (agentId && agentId !== "new") {
       const fetchAgent = async () => {
         try {
-          const res = await fetch(`http://triasoft.io:8000/api/agents/${agentId}`);
+          const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/agents/${agentId}`);
           const data = await res.json();
           setName(data.name || "");
           setEmail(data.email || "");
@@ -39,8 +39,8 @@ export default function UpdateForm({ agentId }: UpdateFormProps) {
     try {
       const res = await fetch(
         agentId && agentId !== "new"
-          ? `http://triasoft.io:8000/api/agents/${agentId}`
-          : "http://triasoft.io:8000/api/agents/",
+          ? `${process.env.NEXT_PUBLIC_API_URL}/agents/${agentId}`
+          : `${process.env.NEXT_PUBLIC_API_URL}/agents`,
         {
           method: agentId && agentId !== "new" ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },

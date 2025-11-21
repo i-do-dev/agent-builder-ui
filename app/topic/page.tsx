@@ -14,7 +14,7 @@
 // };
 
 // const API_BASE = "http://127.0.0.1:8000";
-// const TOPICS_ENDPOINT = `${API_BASE}/api/topics/`;
+// const TOPICS_ENDPOINT = `${API_BASE}/topics/`;
 
 // // Change this if your agent page route differs
 // const agentPageHref = (agentId: string) => `/agent-page?id=${encodeURIComponent(agentId)}`;
@@ -263,7 +263,7 @@
 // };
 
 // const API_BASE = "http://127.0.0.1:8000";
-// const TOPICS_ENDPOINT = `${API_BASE}/api/topics/`;
+// const TOPICS_ENDPOINT = `${API_BASE}/topics/`;
 
 // const agentPageHref = (agentId: string) =>
 //   `/agent-page?id=${encodeURIComponent(agentId)}`;
@@ -512,8 +512,8 @@ type CreateTopicPayload = {
   agent_id: string;
 };
 
-const API_BASE = "http://triasoft.io:8000/";
-const TOPICS_ENDPOINT = `${API_BASE}/api/topics/`;
+const API_BASE = `${process.env.NEXT_PUBLIC_API_URL}/`;
+const TOPICS_ENDPOINT = `${API_BASE}/topics/`;
 const agentPageHref = (agentId: string) => `/agent-page?id=${encodeURIComponent(agentId)}`;
 
 export default function TopicCreationPage() {

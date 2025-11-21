@@ -67,7 +67,7 @@ export default function AgentForm({ agentId }: AgentFormProps) {
       if (!token) return;
 
       try {
-        const res = await fetch(`http://triasoft.io:8000/api/agents/${agentId}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/agents/${agentId}`, {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
@@ -122,8 +122,8 @@ export default function AgentForm({ agentId }: AgentFormProps) {
     }
 
     const apiUrl = agentId
-      ? `http://triasoft.io:8000/api/agents/${agentId}`
-      : "http://triasoft.io:8000/api/agents/";
+      ? `${process.env.NEXT_PUBLIC_API_URL}/agents/${agentId}`
+      : `${process.env.NEXT_PUBLIC_API_URL}/agents/`;
 
     const method = agentId ? "PUT" : "POST";
 

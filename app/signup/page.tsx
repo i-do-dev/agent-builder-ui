@@ -74,7 +74,7 @@ export default function SignUpPage() {
 
     try {
       setLoading(true);
-      const res = await fetch("http://triasoft.io:8000/api/users", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

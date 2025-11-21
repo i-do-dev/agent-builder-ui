@@ -32,10 +32,10 @@ export default function LoginPage() {
 
     try {
       setLoading(true);
-      const res = await fetch("http://triasoft.io:8000/api/users/login", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/token`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ username: email, password }),
       });
 
       if (res.ok) {

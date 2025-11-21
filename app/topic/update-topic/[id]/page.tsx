@@ -13,8 +13,8 @@ type TopicPayload = {
   agent_id: string;
 };
 
-const API_BASE = "http://triasoft.io:8000";
-const TOPICS_ENDPOINT = `${API_BASE}/api/topics`;
+const API_BASE = `${process.env.NEXT_PUBLIC_API_URL}/api`;
+const TOPICS_ENDPOINT = `${API_BASE}/topics`;
 
 const TopicUpdatePage = () => {
   const { id } = useParams(); // ✅ topicId from URL

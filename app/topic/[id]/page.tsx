@@ -14,8 +14,8 @@ type CreateTopicPayload = {
   agent_id: string;
 };
 
-const API_BASE = "http://triasoft.io:8000";
-const TOPICS_ENDPOINT = `${API_BASE}/api/topics/`;
+const API_BASE = `${process.env.NEXT_PUBLIC_API_URL}/api`;
+const TOPICS_ENDPOINT = `${API_BASE}/topics/`;
 const agentPageHref = (agentId: string) => `/agentpage/${encodeURIComponent(agentId)}`;
 
 export default function TopicCreationPage() {

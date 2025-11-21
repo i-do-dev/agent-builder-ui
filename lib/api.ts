@@ -5,7 +5,7 @@ export interface Agent {
   description?: string;
 }
 
-const BASE_URL = "http://triasoft.io:8000/api";
+const BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}/api`;
 
 export async function fetchAgents(token: string): Promise<Agent[]> {
   const res = await fetch(`${BASE_URL}/agents/`, {

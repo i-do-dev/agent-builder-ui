@@ -27,7 +27,7 @@ export default function UpdateAgentForm({ agentId, onClose, onSaved }: AgentForm
       setLoading(true);
       const token = localStorage.getItem("access_token");
       try {
-        const res = await fetch(`http://triasoft.io:8000/api/agents/${agentId}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/agents/${agentId}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
@@ -65,8 +65,8 @@ export default function UpdateAgentForm({ agentId, onClose, onSaved }: AgentForm
     try {
       const res = await fetch(
         agentId
-          ? `http://triasoft.io:8000/api/agents/${agentId}`
-          : "http://triasoft.io:8000/api/agents/",
+          ? `${process.env.NEXT_PUBLIC_API_URL}/agents/${agentId}`
+          : `${process.env.NEXT_PUBLIC_API_URL}/agents`,
         {
           method: agentId ? "PUT" : "POST",
           headers: {
